@@ -1,0 +1,67 @@
+.hl-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.hl-header {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 14px 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: #6b7a90; flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.hl-list { flex: 1; overflow-y: auto; }
+.hl-list::-webkit-scrollbar { width: 4px; }
+.hl-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.hl-empty {
+  padding: 14px; text-align: center;
+  color: #6b7a90; font-size: 11px; font-family: 'DM Mono', monospace;
+}
+
+.hl-clear-btn {
+  margin-left: auto;
+  font-size: 9px; padding: 2px 7px; border-radius: 4px;
+  border: 1px solid rgba(224,92,92,0.3);
+  background: transparent; color: #e05c5c; cursor: pointer;
+  text-transform: none; letter-spacing: 0; font-weight: 500;
+  transition: all 0.15s;
+}
+.hl-clear-btn:hover { background: rgba(224,92,92,0.1); }
+
+.hl-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px 7px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.15s;
+}
+.hl-item:hover { background: rgba(255,255,255,0.04); }
+
+.hl-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
+.hl-dot.success { background: #4caf7d; box-shadow: 0 0 4px rgba(76,175,125,0.5); }
+.hl-dot.failed  { background: #e05c5c; }
+.hl-dot.running { background: #c8a96e; animation: hl-pulse 1s infinite; }
+
+@keyframes hl-pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.hl-info { flex: 1; overflow: hidden; }
+.hl-name { font-size: 11px; color: #c8d0e0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-time { font-size: 9px; color: #6b7a90; font-family: 'DM Mono', monospace; }
+
+.hl-status {
+  font-size: 9px; font-family: 'DM Mono', monospace;
+  padding: 1px 6px; border-radius: 3px; flex-shrink: 0;
+}
+.hl-status.success { color: #4caf7d; background: rgba(76,175,125,0.1); }
+.hl-status.failed  { color: #e05c5c; background: rgba(224,92,92,0.1); }
+.hl-status.running { color: #c8a96e; background: rgba(200,169,110,0.1); }
+
+.hl-del-btn {
+  flex-shrink: 0; width: 18px; height: 18px;
+  border-radius: 3px; border: none; background: transparent;
+  color: transparent; font-size: 9px; cursor: pointer;
+  transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+}
+.hl-item:hover .hl-del-btn { color: #6b7a90; }
+.hl-del-btn:hover { color: #e05c5c !important; background: rgba(224,92,92,0.1); }

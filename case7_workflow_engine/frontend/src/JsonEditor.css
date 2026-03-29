@@ -1,0 +1,37 @@
+.je-wrap { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+
+.je-header {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 14px 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: #6b7a90; flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.je-err-badge {
+  margin-left: auto; font-size: 10px;
+  background: rgba(224,92,92,0.15); color: #e05c5c;
+  padding: 1px 7px; border-radius: 4px;
+}
+.je-ok-badge {
+  margin-left: auto; font-size: 10px; color: #4caf7d;
+}
+
+.je-textarea {
+  flex: 1; resize: none; outline: none;
+  background: transparent; color: #c8f0d8;
+  font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.7;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.je-textarea::placeholder { color: #3a4a5a; }
+.je-textarea.error { border-bottom-color: rgba(224,92,92,0.4); }
+
+.je-err-msg {
+  flex-shrink: 0; padding: 6px 14px 8px;
+  font-size: 11px; font-family: 'DM Mono', monospace;
+  color: #e05c5c; background: rgba(224,92,92,0.06);
+  border-top: 1px solid rgba(224,92,92,0.2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}

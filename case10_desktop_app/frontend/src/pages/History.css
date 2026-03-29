@@ -1,0 +1,261 @@
+/* ── History.css ── */
+
+.hs-root {
+  padding: 24px;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hs-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hs-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 200px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hs-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.hs-page-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hs-page-title svg { color: var(--gold); }
+
+.hs-empty {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hs-row-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s;
+}
+
+.hs-row-wrapper:hover {
+  border-color: var(--gold-dim);
+}
+
+.hs-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.hs-row:hover {
+  background: var(--hover-overlay);
+}
+
+.hs-row-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 60px;
+}
+
+.hs-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hs-status-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hs-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hs-wf-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hs-exec-id {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.hs-row-dates {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.hs-date {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+}
+
+.hs-duration {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.hs-chevron {
+  font-size: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+}
+
+/* Detail panel */
+.hs-detail {
+  border-top: 1px solid var(--border);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.2s ease;
+}
+
+.hs-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hs-detail-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hs-detail-empty {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+.hs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.hs-table th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hs-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--row-border);
+  vertical-align: top;
+}
+
+.hs-cell-mono {
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+}
+
+.hs-node-status {
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.hs-cell-output {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+
+.hs-cell-error {
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--danger);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+
+/* Variables */
+.hs-vars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hs-var-row {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+}
+
+.hs-var-key {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.hs-var-val {
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

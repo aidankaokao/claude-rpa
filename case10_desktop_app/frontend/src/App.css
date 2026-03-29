@@ -1,0 +1,366 @@
+/* ── Case 10: Full RPA App — App.css ── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Root & Theme ── */
+.app-root {
+  --bg: #050d1a;
+  --surface: rgba(255, 255, 255, 0.13);
+  --border: rgba(255, 255, 255, 0.18);
+  --text: #e8e4dc;
+  --muted: #6b7a90;
+  --gold: #c8a96e;
+  --gold-dim: #8a7249;
+  --input-bg: rgba(255, 255, 255, 0.07);
+  --input-border: rgba(255, 255, 255, 0.14);
+  --input-focus: rgba(200, 169, 110, 0.5);
+  --btn-primary: #c8a96e;
+  --btn-primary-text: #0a0a0a;
+  --danger: #e05c5c;
+  --danger-hover: rgba(224, 92, 92, 0.12);
+  --status-ok: #4caf7d;
+  --sidebar-bg: rgba(10, 18, 38, 0.92);
+  --sidebar-border: rgba(255, 255, 255, 0.10);
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 52px;
+  --panel-bg: rgba(10, 18, 38, 0.7);
+  --toolbar-bg: rgba(5, 13, 26, 0.5);
+  --menu-bg: rgba(10, 18, 38, 0.95);
+  --exec-panel-bg: rgba(5, 13, 26, 0.7);
+  --row-border: rgba(255, 255, 255, 0.04);
+  --hover-overlay: rgba(255, 255, 255, 0.04);
+  --btn-hover-bg: rgba(255, 255, 255, 0.1);
+  --stream-bg: rgba(0, 0, 0, 0.3);
+  --stream-text: #a8c4a0;
+  --node-bg: rgba(10, 18, 38, 0.92);
+  --node-border: rgba(255, 255, 255, 0.15);
+  --node-header-border: rgba(255, 255, 255, 0.12);
+  --node-text: #e8e4dc;
+  --node-param-key: #6b7a90;
+  --node-param-val: #c0bdb5;
+  --node-handle-bg: #1a2a4a;
+  --node-handle-border: rgba(255, 255, 255, 0.3);
+
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(40, 100, 200, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 88%, rgba(20, 60, 150, 0.15) 0%, transparent 55%),
+    linear-gradient(160deg, #0b1f40 0%, #050d1c 50%, #091528 100%);
+}
+
+/* ── Light theme ── */
+.app-root.light {
+  --bg: #eef3fb;
+  --surface: #ffffff;
+  --border: #c8d8f0;
+  --text: #0e1f3d;
+  --muted: #6e82a4;
+  --gold: #9a6f30;
+  --gold-dim: #b8924a;
+  --input-bg: #f4f7fd;
+  --input-border: #c0d0ec;
+  --input-focus: #9a6f30;
+  --btn-primary: #0e1f3d;
+  --btn-primary-text: #ffffff;
+  --danger: #c94040;
+  --danger-hover: rgba(201, 64, 64, 0.08);
+  --status-ok: #2e7d50;
+  --sidebar-bg: rgba(220, 232, 255, 0.95);
+  --sidebar-border: #c8d8f0;
+  --panel-bg: rgba(210, 225, 248, 0.6);
+  --toolbar-bg: rgba(210, 228, 255, 0.65);
+  --menu-bg: #ffffff;
+  --exec-panel-bg: rgba(210, 228, 255, 0.65);
+  --row-border: rgba(0, 0, 0, 0.06);
+  --hover-overlay: rgba(0, 0, 0, 0.03);
+  --btn-hover-bg: rgba(0, 0, 0, 0.06);
+  --stream-bg: rgba(0, 0, 0, 0.04);
+  --stream-text: #2d6a4f;
+  --node-bg: #ffffff;
+  --node-border: #c8d8f0;
+  --node-header-border: #d0e0f0;
+  --node-text: #0e1f3d;
+  --node-param-key: #6e82a4;
+  --node-param-val: #4a6080;
+  --node-handle-bg: #ddeaff;
+  --node-handle-border: #9ab8e0;
+
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(100, 160, 255, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 88%, rgba(60, 120, 220, 0.1) 0%, transparent 55%),
+    linear-gradient(160deg, #ddeaff 0%, #eef3fb 50%, #d8e8ff 100%);
+}
+
+/* ── Sidebar ── */
+.app-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  backdrop-filter: blur(12px);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              min-width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.app-sidebar.collapsed {
+  width: var(--sidebar-collapsed);
+  min-width: var(--sidebar-collapsed);
+}
+
+.app-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--sidebar-border);
+  height: 56px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.app-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.app-sidebar-logo-icon {
+  color: var(--gold);
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.app-sidebar-logo-text {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  opacity: 1;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.app-sidebar.collapsed .app-sidebar-logo-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-sidebar-collapse-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--sidebar-border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.app-sidebar-collapse-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: rgba(200, 169, 110, 0.08);
+}
+
+.app-sidebar-nav {
+  flex: 1;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.app-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--muted);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  width: 100%;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.app-nav-item:hover {
+  background: rgba(200, 169, 110, 0.08);
+  color: var(--text);
+}
+
+.app-nav-item.active {
+  background: rgba(200, 169, 110, 0.12);
+  color: var(--gold);
+  border-color: rgba(200, 169, 110, 0.25);
+}
+
+.app-nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-nav-label {
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.app-sidebar.collapsed .app-nav-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-sidebar-footer {
+  padding: 12px 8px;
+  border-top: 1px solid var(--sidebar-border);
+}
+
+.app-sidebar-footer-text {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+  padding: 4px 12px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ── Main ── */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ── Topbar ── */
+.app-topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+  background: rgba(5, 13, 26, 0.6);
+}
+
+.app-root.light .app-topbar {
+  background: rgba(238, 243, 251, 0.7);
+}
+
+.app-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-topbar-icon {
+  color: var(--gold);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.app-topbar-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.app-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-topbar-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.app-topbar-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  transform: scale(1.08);
+}
+
+/* ── Content area ── */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Editor page: handled via .ed-root direct child class on app-content */
+.app-content.page-editor {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

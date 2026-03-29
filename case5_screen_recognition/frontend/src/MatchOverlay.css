@@ -1,0 +1,43 @@
+.mo-bar {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,220,130,0.04);
+}
+
+.mo-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #00dc82;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+
+.mo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.mo-list::-webkit-scrollbar { width: 4px; }
+.mo-list::-webkit-scrollbar-track { background: transparent; }
+.mo-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.mo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+}
+
+.mo-idx  { color: #6b7a90; min-width: 22px; }
+.mo-conf { font-weight: 700; min-width: 46px; }
+.mo-pos  { color: #8a9ab0; }

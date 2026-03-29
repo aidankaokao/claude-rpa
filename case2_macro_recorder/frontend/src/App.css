@@ -1,0 +1,41 @@
+/* ── 全域樣式 + CSS 變數 ── */
+:root {
+  --bg:           #050d1a;
+  --bg-surface:   #0a1628;
+  --bg-card:      #0f1d33;
+  --bg-hover:     #162544;
+  --gold:         #c8a96e;
+  --gold-dim:     rgba(200,169,110,0.15);
+  --gold-border:  rgba(200,169,110,0.25);
+  --text:         #e8e0d4;
+  --text-dim:     #8a8578;
+  --green:        #4ade80;
+  --red:          #f87171;
+  --blue:         #60a5fa;
+  --purple:       #a78bfa;
+  --orange:       #fb923c;
+  --radius:       10px;
+  --ease:         cubic-bezier(0.16,1,0.3,1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+#root { min-height:100vh; display:flex; flex-direction:column; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes pulse {
+  0%,100% { opacity:1; } 50% { opacity:0.4; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

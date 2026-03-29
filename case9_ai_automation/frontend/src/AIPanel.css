@@ -1,0 +1,295 @@
+/* AIPanel — Left panel for AI controls */
+.aip-root {
+  width: 320px;
+  min-width: 280px;
+  height: 100%;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.aip-root::-webkit-scrollbar { width: 4px; }
+.aip-root::-webkit-scrollbar-track { background: transparent; }
+.aip-root::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* LLM Settings */
+.aip-settings-toggle {
+  width: 100%; display: flex; align-items: center; gap: 7px;
+  background: none; border: none; cursor: pointer;
+  color: var(--muted); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0; transition: color 0.15s;
+}
+.aip-settings-toggle:hover { color: var(--gold); }
+.aip-settings-arrow { margin-left: auto; font-size: 9px; }
+
+.aip-settings-body {
+  margin-top: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.aip-field { display: flex; flex-direction: column; gap: 3px; }
+.aip-field-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.aip-field-input {
+  background: var(--input-bg); border: 1px solid var(--input-border);
+  border-radius: 6px; color: var(--text);
+  font-size: 12px; font-family: 'DM Mono', monospace;
+  padding: 5px 8px; outline: none; transition: border-color 0.15s;
+}
+.aip-field-input:focus { border-color: var(--gold); }
+.aip-field-input::placeholder { color: var(--muted); }
+
+.aip-section {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.aip-section-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aip-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-family: 'DM Mono', monospace;
+}
+
+/* Screenshot */
+.aip-screenshot-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s;
+  margin-bottom: 10px;
+}
+
+.aip-screenshot-wrap:hover {
+  border-color: var(--gold-dim);
+}
+
+.aip-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aip-screenshot-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.aip-btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons */
+.aip-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.aip-btn-secondary {
+  background: var(--input-bg);
+  color: var(--muted);
+  flex: 1;
+}
+
+.aip-btn-secondary:hover {
+  color: var(--text);
+  border-color: var(--gold-dim);
+}
+
+.aip-btn-primary {
+  background: var(--btn-primary);
+  color: var(--btn-primary-text);
+  border-color: transparent;
+  flex: 1;
+  justify-content: center;
+}
+
+.aip-btn-primary:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.aip-btn-primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.aip-btn-generate {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.aip-btn-loading {
+  opacity: 0.7;
+}
+
+/* Spinner */
+.aip-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(10, 10, 10, 0.3);
+  border-top-color: #0a0a0a;
+  border-radius: 50%;
+  animation: aip-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes aip-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Analysis results */
+.aip-page-desc {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background: var(--input-bg);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.aip-elements {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.aip-elements::-webkit-scrollbar { width: 3px; }
+.aip-elements::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.aip-element {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--input-bg);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.aip-element-type {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #0a0a0a;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+.aip-element-text {
+  font-size: 12px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aip-no-elements {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* Task input */
+.aip-task-input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-family: 'Noto Sans TC', sans-serif;
+  color: var(--text);
+  resize: vertical;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.aip-task-input:focus {
+  outline: none;
+  border-color: var(--input-focus);
+}
+
+.aip-task-input::placeholder {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Error */
+.aip-error {
+  margin: 0 16px 0;
+  padding: 8px 12px;
+  background: var(--danger-hover);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Stream output */
+.aip-stream-output {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.aip-stream-output::-webkit-scrollbar { width: 3px; }
+.aip-stream-output::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }

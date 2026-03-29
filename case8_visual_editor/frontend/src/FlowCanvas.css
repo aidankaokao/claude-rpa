@@ -1,0 +1,77 @@
+/* ── FlowCanvas — React Flow canvas wrapper ── */
+
+.fc-root {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(40, 100, 200, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 88%, rgba(20, 60, 150, 0.07) 0%, transparent 55%),
+    #050d1a;
+}
+
+/* Override React Flow defaults for dark theme */
+.fc-root .react-flow__renderer {
+  background: transparent;
+}
+
+.fc-root .react-flow__edge-path {
+  stroke: rgba(200, 169, 110, 0.4);
+}
+
+.fc-root .react-flow__edge.selected .react-flow__edge-path,
+.fc-root .react-flow__edge:hover .react-flow__edge-path {
+  stroke: rgba(200, 169, 110, 0.8);
+}
+
+.fc-root .react-flow__edge-textbg {
+  fill: rgba(5, 13, 26, 0.85);
+}
+
+/* Controls panel */
+.fc-controls.react-flow__controls {
+  background: rgba(10, 20, 40, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.fc-controls .react-flow__controls-button {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #6b7a90;
+  transition: color 0.15s, background 0.15s;
+}
+
+.fc-controls .react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.fc-controls .react-flow__controls-button:hover {
+  background: rgba(200, 169, 110, 0.1);
+  color: #c8a96e;
+}
+
+.fc-controls .react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+/* Connection line */
+.fc-root .react-flow__connection-path {
+  stroke: rgba(200, 169, 110, 0.6);
+  stroke-width: 1.5;
+}
+
+/* Selection box */
+.fc-root .react-flow__selection {
+  background: rgba(200, 169, 110, 0.05);
+  border: 1px dashed rgba(200, 169, 110, 0.4);
+}
+
+/* Minimap */
+.fc-minimap.react-flow__minimap {
+  border-radius: 8px;
+  overflow: hidden;
+}

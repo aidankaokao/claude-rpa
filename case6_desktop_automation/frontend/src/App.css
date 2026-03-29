@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
+
+.da-root {
+  --bg:              #050d1a;
+  --surface:         rgba(255,255,255,0.07);
+  --border:          rgba(255,255,255,0.12);
+  --text:            #e8e4dc;
+  --muted:           #6b7a90;
+  --gold:            #c8a96e;
+  --gold-dim:        #8a7249;
+  --input-bg:        rgba(255,255,255,0.06);
+  --input-border:    rgba(255,255,255,0.13);
+  --input-focus:     rgba(200,169,110,0.5);
+  --btn-primary:     #c8a96e;
+  --btn-primary-txt: #0a0a0a;
+  --danger:          #e05c5c;
+  --danger-bg:       rgba(224,92,92,0.1);
+  --success:         #4caf7d;
+  --success-bg:      rgba(76,175,125,0.1);
+
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(40,100,200,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 88%, rgba(20,60,150,0.15) 0%, transparent 55%),
+    linear-gradient(160deg, #0b1f40 0%, #050d1c 50%, #091528 100%);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Topbar ── */
+.da-topbar {
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+.da-topbar-left {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--gold); font-size: 15px; font-weight: 700; letter-spacing: 0.06em;
+}
+.da-topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.da-ws-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.da-ws-dot.ok  { background: var(--success); box-shadow: 0 0 6px rgba(76,175,125,0.5); }
+.da-ws-dot.err { background: var(--muted); }
+
+.da-run-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 16px;
+  border-radius: 8px; border: none;
+  background: var(--btn-primary);
+  color: var(--btn-primary-txt);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s;
+}
+.da-run-btn:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); }
+.da-run-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.da-stop-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(224,92,92,0.5);
+  background: rgba(224,92,92,0.1);
+  color: #e05c5c;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s;
+}
+.da-stop-btn:hover { background: rgba(224,92,92,0.2); }
+
+/* ── Body ── */
+.da-body {
+  flex: 1; display: flex; overflow: hidden;
+}
+
+/* ── Left panel (script editor) ── */
+.da-left {
+  width: 420px; flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Right panel (tracker + log) ── */
+.da-right {
+  flex: 1; display: flex; flex-direction: column; overflow: hidden;
+}
+
+.da-right-top {
+  flex: 1; overflow: hidden; border-bottom: 1px solid var(--border);
+}
+.da-right-bot {
+  height: 220px; flex-shrink: 0; overflow: hidden;
+}

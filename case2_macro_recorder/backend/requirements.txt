@@ -1,0 +1,8 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+pynput==1.8.1
+pyautogui==0.9.54
+websockets==15.0.1
+pydantic==2.11.3
+# macOS 必要：pyautogui 需要 Quartz framework 才能控制滑鼠/鍵盤
+pyobjc-framework-Quartz; sys_platform == "darwin"

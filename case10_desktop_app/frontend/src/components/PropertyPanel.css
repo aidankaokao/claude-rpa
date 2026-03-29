@@ -1,0 +1,168 @@
+/* ── PropertyPanel.css ── */
+
+.pp-root {
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pp-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+.pp-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pp-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.pp-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  width: 100%;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.pp-input:focus {
+  border-color: var(--input-focus);
+}
+
+.pp-select {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  width: 100%;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: auto;
+}
+
+.pp-select:focus {
+  border-color: var(--input-focus);
+}
+
+.pp-params-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pp-add-btn {
+  font-size: 11px;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.pp-add-btn:hover {
+  opacity: 0.8;
+}
+
+.pp-params {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pp-param-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.pp-param-key {
+  flex: 0 0 80px;
+  min-width: 0;
+}
+
+.pp-param-value {
+  flex: 1;
+  min-width: 0;
+}
+
+.pp-remove-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--input-border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.pp-remove-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.pp-params-empty {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+  padding: 6px 0;
+}
+
+.pp-hint {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-family: 'DM Mono', monospace;
+}
+
+.pp-hint-bottom {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}

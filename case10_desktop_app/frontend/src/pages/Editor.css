@@ -1,0 +1,637 @@
+/* ── Editor.css ── */
+
+.ed-root {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* ── Left: Action Library ── */
+.ed-library {
+  width: 200px;
+  min-width: 200px;
+  background: var(--panel-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px;
+  gap: 12px;
+  overflow-y: auto;
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+
+.ed-library-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 4px 8px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ed-lib-category {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ed-lib-cat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0 4px;
+}
+
+.ed-lib-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ed-lib-action {
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  cursor: grab;
+  user-select: none;
+  transition: filter 0.2s, transform 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-lib-action:hover {
+  filter: brightness(1.15);
+  transform: translateX(2px);
+}
+
+/* Light mode: deepen action button colors */
+.app-root.light .ed-lib-action {
+  filter: saturate(1.6) brightness(0.82);
+}
+
+.app-root.light .ed-lib-action:hover {
+  filter: saturate(1.8) brightness(0.75);
+}
+
+.ed-lib-action:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+.ed-lib-hint {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  padding: 8px 4px;
+  line-height: 1.5;
+  margin-top: auto;
+  opacity: 0.6;
+}
+
+/* ── Center: Canvas Area ── */
+.ed-canvas-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Toolbar */
+.ed-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--toolbar-bg);
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 20;
+}
+
+.ed-wf-name {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+  width: 200px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.ed-wf-name:focus {
+  border-color: var(--input-focus);
+}
+
+.ed-toolbar-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ed-btn {
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, background 0.2s;
+  font-family: 'Noto Sans TC', sans-serif;
+  white-space: nowrap;
+}
+
+.ed-btn-secondary {
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.ed-btn-secondary:hover {
+  background: var(--btn-hover-bg);
+}
+
+.ed-btn-primary {
+  background: var(--btn-primary);
+  color: var(--btn-primary-text);
+  border-color: transparent;
+}
+
+.ed-btn-primary:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.ed-btn-primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ed-btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.ed-btn-danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+}
+
+.ed-btn-danger:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ed-load-wrapper {
+  position: relative;
+}
+
+.ed-load-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 180px;
+  background: var(--menu-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  animation: fadeIn 0.15s ease;
+}
+
+.ed-load-row {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.ed-load-row:hover {
+  background: rgba(200,169,110,0.08);
+}
+
+.ed-load-item {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 8px 7px 12px;
+  border-radius: 6px 0 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Noto Sans TC', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-load-item:hover {
+  color: var(--gold);
+}
+
+.ed-load-del {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 6px 6px 0;
+  transition: color 0.15s, background 0.15s;
+}
+
+.ed-load-del:hover {
+  color: var(--danger);
+  background: var(--danger-hover);
+}
+
+/* ── Delete confirmation modal ── */
+.ed-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.15s ease;
+}
+
+.ed-modal {
+  background: var(--menu-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  width: 380px;
+  max-width: 90vw;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ed-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ed-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.ed-modal-warn {
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.ed-modal-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ed-modal-hint code {
+  font-family: 'DM Mono', monospace;
+  background: var(--input-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.ed-modal-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: 'DM Mono', monospace;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.ed-modal-input:focus {
+  border-color: var(--danger);
+}
+
+.ed-modal-error {
+  font-size: 12px;
+  color: var(--danger);
+  background: var(--danger-hover);
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.ed-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ed-load-empty {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 8px 12px;
+}
+
+.ed-toolbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-ws-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.ed-ws-dot.connected {
+  background: var(--status-ok);
+  box-shadow: 0 0 6px rgba(76,175,125,0.5);
+}
+
+.ed-status-text {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+}
+
+/* React Flow wrapper */
+.ed-flow-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.ed-flow-wrapper .react-flow__renderer {
+  background: transparent;
+}
+
+.ed-flow-wrapper .react-flow__background {
+  background-color: transparent;
+}
+
+/* Execution panel */
+.ed-exec-panel {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: var(--exec-panel-bg);
+  backdrop-filter: blur(8px);
+  max-height: 200px;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-exec-panel.open {
+  max-height: 280px;
+}
+
+.ed-exec-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Noto Sans TC', sans-serif;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.ed-exec-toggle:hover {
+  background: var(--hover-overlay);
+}
+
+.ed-exec-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+}
+
+.ed-exec-badge.success {
+  background: rgba(76,175,125,0.15);
+  color: #4caf7d;
+}
+
+.ed-exec-badge.failed {
+  background: rgba(224,92,92,0.15);
+  color: #e05c5c;
+}
+
+.ed-exec-content {
+  padding: 8px 12px;
+  overflow-y: auto;
+  max-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ed-exec-empty {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  padding: 12px;
+}
+
+.ed-exec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+}
+
+.ed-exec-table th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ed-exec-table td {
+  padding: 4px 8px;
+  color: var(--text);
+  border-bottom: 1px solid var(--row-border);
+  vertical-align: middle;
+}
+
+.ed-exec-cell-mono {
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+}
+
+.ed-exec-cell-output {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.ed-exec-status-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+
+.ed-exec-status-badge.success { color: #4caf7d; background: rgba(76,175,125,0.1); }
+.ed-exec-status-badge.failed  { color: #e05c5c; background: rgba(224,92,92,0.1); }
+.ed-exec-status-badge.running { color: #c8a96e; background: rgba(200,169,110,0.1); }
+.ed-exec-status-badge.pending { color: #6b7a90; background: rgba(107,122,144,0.1); }
+
+.ed-vars-section {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.ed-vars-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.ed-var-row {
+  display: flex;
+  gap: 6px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 2px;
+}
+
+.ed-var-key {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.ed-var-val {
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Active toolbar button ── */
+.ed-btn-active {
+  background: rgba(200, 169, 110, 0.15) !important;
+  color: var(--gold) !important;
+  border-color: var(--gold-dim) !important;
+}
+
+/* ── Right: Property Panel ── */
+.ed-property {
+  width: 260px;
+  min-width: 260px;
+  border-left: 1px solid var(--border);
+  background: var(--panel-bg);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── JSON Editor panel ── */
+.ed-json-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 8px;
+}
+
+.ed-json-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ed-json-error {
+  font-size: 11px;
+  color: var(--danger);
+  background: var(--danger-hover);
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  padding: 6px 10px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.ed-json-textarea {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  padding: 9px 10px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--text);
+  resize: none;
+  outline: none;
+  line-height: 1.6;
+  transition: border-color 0.2s;
+  min-height: 0;
+}
+
+.ed-json-textarea:focus {
+  border-color: var(--input-focus);
+}
+
+.ed-json-apply {
+  width: 100%;
+  justify-content: center;
+  flex-shrink: 0;
+}

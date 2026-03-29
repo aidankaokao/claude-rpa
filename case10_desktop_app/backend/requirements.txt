@@ -1,0 +1,26 @@
+# ── Web framework ────────────────────────────────────────────────────────────
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+websockets>=12.0
+pydantic>=2.5.0
+httpx>=0.26.0
+
+# ── AI / LLM ─────────────────────────────────────────────────────────────────
+langchain-openai>=0.1.0
+langchain-core>=0.2.0
+
+# ── RPA — Input control ──────────────────────────────────────────────────────
+pynput>=1.7.6
+pyautogui>=0.9.54
+
+# ── RPA — Screen & Vision ────────────────────────────────────────────────────
+mss>=9.0.1
+Pillow>=10.0.0
+opencv-python>=4.8.0
+pytesseract>=0.3.10
+
+# ── RPA — Browser automation ─────────────────────────────────────────────────
+playwright>=1.41.0
+
+# ── Desktop launcher (native window) ─────────────────────────────────────────
+pywebview>=4.4.0

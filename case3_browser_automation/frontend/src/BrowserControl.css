@@ -1,0 +1,126 @@
+.bc-root {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bc-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+}
+
+.bc-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.bc-status-badge.running {
+  color: var(--success);
+  border-color: rgba(76,175,125,0.3);
+  background: var(--success-bg);
+}
+.bc-status-badge.stopped {
+  color: var(--muted);
+}
+
+.bc-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.bc-status-badge.running .bc-status-dot {
+  box-shadow: 0 0 6px currentColor;
+  animation: bc-pulse 2s infinite;
+}
+@keyframes bc-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.bc-page-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.bc-url {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  overflow: hidden;
+}
+.bc-url span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-title {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-btn-row { display: flex; gap: 8px; }
+
+.bc-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+.bc-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.bc-btn.primary {
+  background: var(--btn-primary);
+  color: var(--btn-primary-txt);
+}
+.bc-btn.primary:not(:disabled):hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.bc-btn.danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: rgba(224,92,92,0.4);
+}
+.bc-btn.danger:not(:disabled):hover {
+  background: var(--danger-bg);
+  transform: translateY(-1px);
+}

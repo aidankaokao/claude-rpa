@@ -1,0 +1,19 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+pydantic==2.11.3
+websockets==15.0.1
+mss==9.0.2
+opencv-python==4.11.0.86
+Pillow==11.1.0
+pytesseract==0.3.13
+numpy==2.2.4
+python-multipart==0.0.20
+
+# Tesseract OCR 引擎需另外安裝（系統層級）：
+#   macOS:   brew install tesseract
+#   中文支援: brew install tesseract-lang
+#   Ubuntu:  apt install tesseract-ocr tesseract-ocr-chi-tra
+#   Windows: https://github.com/UB-Mannheim/tesseract/wiki
+
+# macOS 需要 Screen Recording 權限：
+#   系統設定 → 隱私權與安全性 → 螢幕錄影 → 加入 Terminal.app

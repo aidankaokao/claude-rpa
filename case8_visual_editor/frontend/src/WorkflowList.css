@@ -1,0 +1,134 @@
+/* ── WorkflowList — saved workflows panel ── */
+
+.wl-root {
+  padding: 0 0 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 8px;
+}
+
+.wl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px 14px;
+}
+
+.wl-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b7a90;
+  font-family: 'DM Mono', monospace;
+}
+
+.wl-refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #6b7a90;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.wl-refresh-btn:hover {
+  color: #c8a96e;
+  border-color: #8a7249;
+}
+
+.wl-refresh-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wl-loading {
+  font-size: 12px;
+  color: #6b7a90;
+  padding: 8px 14px;
+  font-family: 'DM Mono', monospace;
+}
+
+.wl-empty {
+  font-size: 12px;
+  color: #3d4a5c;
+  padding: 8px 14px;
+  font-style: italic;
+}
+
+.wl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 8px;
+}
+
+.wl-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 32px 8px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.wl-item:hover {
+  background: rgba(200, 169, 110, 0.08);
+  border-color: rgba(200, 169, 110, 0.2);
+}
+
+.wl-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c8c4bc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.wl-item-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: #3d4a5c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wl-delete-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: none;
+  color: #3d4a5c;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+
+.wl-item:hover .wl-delete-btn {
+  opacity: 1;
+}
+
+.wl-delete-btn:hover {
+  color: #e05c5c;
+  background: rgba(224, 92, 92, 0.12);
+  border-color: rgba(224, 92, 92, 0.3);
+}

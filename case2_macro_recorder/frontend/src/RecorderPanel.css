@@ -1,0 +1,248 @@
+.rp-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px;
+  gap: 10px;
+}
+
+/* ── 控制列 ── */
+
+.rp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rp-controls-left,
+.rp-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rp-rec-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--red);
+}
+
+.rp-rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.rp-rec-dot-sm {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* 按鈕 */
+
+.rp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border: 1px solid var(--gold-border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.rp-btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--gold); }
+.rp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.rp-btn-record {
+  border-color: rgba(248,113,113,0.4);
+  color: var(--red);
+}
+.rp-btn-record:hover:not(:disabled) {
+  background: rgba(248,113,113,0.08);
+  border-color: var(--red);
+}
+
+.rp-btn-stop {
+  border-color: rgba(248,113,113,0.4);
+  color: var(--red);
+}
+.rp-btn-stop:hover { background: rgba(248,113,113,0.08) !important; border-color: var(--red) !important; }
+
+.rp-btn-save {
+  background: var(--gold-dim) !important;
+  color: var(--gold) !important;
+  border-color: var(--gold-border) !important;
+}
+.rp-btn-save:hover { background: rgba(200,169,110,0.25) !important; border-color: var(--gold) !important; }
+
+.rp-event-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.rp-selected-badge {
+  font-size: 12px;
+  color: var(--gold);
+  padding: 2px 8px;
+  border: 1px solid var(--gold-border);
+  border-radius: 4px;
+  background: var(--gold-dim);
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 回放進度條 ── */
+
+.rp-progress-bar-wrap {
+  height: 3px;
+  background: var(--bg-card);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rp-progress-bar {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.2s linear;
+  border-radius: 2px;
+}
+
+/* ── 儲存框 ── */
+
+.rp-save-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  animation: fadeUp 0.3s var(--ease) both;
+}
+
+.rp-save-info {
+  font-size: 13px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.rp-save-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 6px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--gold-border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.rp-save-input:focus { border-color: var(--gold); }
+.rp-save-input::placeholder { color: var(--text-dim); }
+
+.rp-save-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ── 錯誤 ── */
+
+.rp-error {
+  padding: 8px 14px;
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.3);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--red);
+  flex-shrink: 0;
+  animation: fadeIn 0.2s ease both;
+}
+
+/* ── 事件流 ── */
+
+.rp-event-list {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.rp-event-list::-webkit-scrollbar { width: 5px; }
+.rp-event-list::-webkit-scrollbar-thumb { background: var(--gold-border); border-radius: 3px; }
+
+.rp-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 120px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.rp-event-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px;
+  font-size: 13px;
+  animation: fadeUp 0.2s var(--ease) both;
+  transition: background 0.12s;
+}
+.rp-event-row:hover { background: var(--bg-hover); }
+
+.rp-event-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  width: 58px;
+  flex-shrink: 0;
+}
+
+.rp-event-detail {
+  flex: 1;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rp-event-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  min-width: 65px;
+  text-align: right;
+}

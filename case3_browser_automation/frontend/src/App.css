@@ -1,0 +1,99 @@
+/* ── Case 3 瀏覽器自動化 — 根佈局 ── */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── CSS 變數（深色預設） ── */
+.ba-root {
+  --bg:              #050d1a;
+  --surface:         rgba(255,255,255,0.07);
+  --surface-hover:   rgba(255,255,255,0.11);
+  --border:          rgba(255,255,255,0.12);
+  --text:            #e8e4dc;
+  --muted:           #6b7a90;
+  --gold:            #c8a96e;
+  --gold-dim:        #8a7249;
+  --input-bg:        rgba(255,255,255,0.06);
+  --input-border:    rgba(255,255,255,0.13);
+  --input-focus:     rgba(200,169,110,0.5);
+  --btn-primary:     #c8a96e;
+  --btn-primary-txt: #0a0a0a;
+  --danger:          #e05c5c;
+  --danger-bg:       rgba(224,92,92,0.1);
+  --success:         #4caf7d;
+  --success-bg:      rgba(76,175,125,0.1);
+
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(40,100,200,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 88%, rgba(20,60,150,0.15) 0%, transparent 55%),
+    linear-gradient(160deg, #0b1f40 0%, #050d1c 50%, #091528 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Topbar ── */
+.ba-topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+.ba-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.ba-topbar-right { display: flex; align-items: center; gap: 8px; }
+
+.ba-ws-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background 0.3s;
+}
+.ba-ws-dot.ok  { background: var(--success); box-shadow: 0 0 6px rgba(76,175,125,0.5); }
+.ba-ws-dot.err { background: var(--muted); }
+
+/* ── Body ── */
+.ba-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 56px);
+}
+
+/* ── Sidebar ── */
+.ba-sidebar {
+  width: 360px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ba-sidebar::-webkit-scrollbar { width: 4px; }
+.ba-sidebar::-webkit-scrollbar-track { background: transparent; }
+.ba-sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Main ── */
+.ba-main {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}

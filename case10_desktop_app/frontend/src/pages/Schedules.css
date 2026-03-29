@@ -1,0 +1,354 @@
+/* ── Schedules.css ── */
+
+.sc-root {
+  padding: 24px;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sc-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sc-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sc-header-title svg { color: var(--gold); }
+
+.sc-add-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(200,169,110,0.1);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.sc-add-btn:hover {
+  background: rgba(200,169,110,0.2);
+  transform: translateY(-1px);
+}
+
+/* Form */
+.sc-form {
+  background: var(--surface);
+  border: 1px solid var(--gold-dim);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  animation: fadeUp 0.4s ease both;
+}
+
+.sc-form-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 14px;
+  letter-spacing: 0.06em;
+}
+
+.sc-form-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 700px) {
+  .sc-form-fields { grid-template-columns: 1fr; }
+}
+
+.sc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sc-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sc-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.sc-input:focus { border-color: var(--input-focus); }
+
+.sc-select {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  cursor: pointer;
+}
+
+.sc-select:focus { border-color: var(--input-focus); }
+
+.sc-form-fields-bottom {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: -4px;
+}
+
+.sc-type-toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.sc-type-btn {
+  flex: 1;
+  padding: 7px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  font-family: 'Noto Sans TC', sans-serif;
+  white-space: nowrap;
+}
+
+.sc-type-btn.active {
+  background: rgba(200,169,110,0.15);
+  color: var(--gold);
+  border-color: var(--gold-dim);
+}
+
+.sc-type-btn:hover:not(.active) {
+  border-color: var(--gold-dim);
+  color: var(--text);
+}
+
+.sc-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sc-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.sc-btn-primary {
+  background: var(--btn-primary);
+  color: var(--btn-primary-text);
+}
+
+.sc-btn-primary:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.sc-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.sc-error {
+  color: var(--danger);
+  background: var(--danger-hover);
+  border: 1px solid var(--danger);
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+/* Empty */
+.sc-empty {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* List */
+.sc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.sc-card.enabled {
+  border-color: rgba(200,169,110,0.3);
+}
+
+.sc-card:hover {
+  transform: translateY(-1px);
+}
+
+.sc-card-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.sc-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.sc-card-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sc-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+}
+
+.sc-meta-item svg { flex-shrink: 0; }
+
+.sc-card-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sc-running-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+}
+
+.sc-running-badge.active {
+  color: var(--status-ok);
+  border-color: rgba(76,175,125,0.3);
+  background: rgba(76,175,125,0.08);
+}
+
+.sc-running-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sc-running-badge.active .sc-running-dot {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.sc-toggle-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.2s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.sc-toggle-btn.on {
+  background: rgba(76,175,125,0.12);
+  color: #4caf7d;
+  border-color: rgba(76,175,125,0.3);
+}
+
+.sc-toggle-btn.off {
+  background: var(--input-bg);
+  color: var(--muted);
+  border-color: var(--input-border);
+}
+
+.sc-toggle-btn:hover { opacity: 0.7; }
+
+.sc-delete-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--input-border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.sc-delete-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-hover);
+}
